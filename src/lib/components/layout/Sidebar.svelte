@@ -1290,7 +1290,9 @@
 						dragAndDrop={false}
 					>
 						{#each pluginApps as app (app.id)}
-							{#each app.pages.filter((pluginPage) => pluginPage.sidebar).sort((a, b) => a.order - b.order) as pluginPage (pluginPage.id)}
+							{#each app.pages
+								.filter((pluginPage) => pluginPage.sidebar)
+								.sort((a, b) => a.order - b.order) as pluginPage (pluginPage.id)}
 								<a
 									class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-900"
 									href={`/apps/${app.id}/${pluginPage.path}`}

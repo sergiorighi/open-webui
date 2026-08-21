@@ -30,7 +30,9 @@ export const getPluginApps = async (token = ''): Promise<PluginApp[]> => {
 	});
 
 	if (!response.ok) {
-		throw new Error((await response.json().catch(() => null))?.detail ?? 'Failed to load plugin apps');
+		throw new Error(
+			(await response.json().catch(() => null))?.detail ?? 'Failed to load plugin apps'
+		);
 	}
 
 	return response.json();
