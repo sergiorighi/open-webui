@@ -131,4 +131,8 @@
 	</div>
 {/if}
 
-<div bind:this={target} class="ow-plugin-page min-h-full" aria-busy={loading}></div>
+<div
+	bind:this={target}
+	class="ow-plugin-page w-full h-full min-w-0 min-h-0 overflow-auto"
+	aria-busy={loading}
+></div>

@@ -1,3 +1,14 @@
 <link rel="stylesheet" href="./app.css" />
-<main id="plugin-home">Home page</main>
+<main id="plugin-home" aria-labelledby="plugin-home-title">
+	<section class="plugin-home__panel">
+		<p class="plugin-home__eyebrow">Plugin Page Demo</p>
+		<h1 id="plugin-home-title">Plugin Page Demo</h1>
+		<p>HTML/CSS/JS zero-build, renderizado dentro do shell nativo.</p>
+		<p class="plugin-home__description">
+			Esta página ocupa toda a largura e altura disponíveis no container da Plugin Page.
+		</p>
+		<button id="plugin-home-button" class="plugin-home__button" type="button">Testar interação</button>
+		<p id="plugin-home-status" class="plugin-home__status" role="status">Pronto para testar.</p>
+	</section>
+</main>
 <script type="module" src="./app.js"></script>

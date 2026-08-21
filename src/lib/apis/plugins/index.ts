@@ -47,7 +47,10 @@ export const getPluginPage = (app: PluginApp, pageId: string) =>
 	app.pages.find((page) => page.id === pageId || page.path === pageId) ?? null;
 
 export const pluginAssetUrl = (app: PluginApp, path: string) =>
-	`${WEBUI_API_BASE_URL}/functions/apps/${encodeURIComponent(app.id)}/assets/${encodeURIComponent(app.revision)}/${path
-		.split('/')
-		.map((part) => encodeURIComponent(part))
-		.join('/')}`;
+	new URL(
+		`${WEBUI_API_BASE_URL}/functions/apps/${encodeURIComponent(app.id)}/assets/${encodeURIComponent(app.revision)}/${path
+			.split('/')
+			.map((part) => encodeURIComponent(part))
+			.join('/')}`,
+		window.location.origin
+	).href;

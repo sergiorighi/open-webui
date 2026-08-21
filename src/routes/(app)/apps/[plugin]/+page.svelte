@@ -14,4 +14,6 @@
 	}
 </script>
 
-<div class="flex h-full items-center justify-center text-sm text-gray-500">Loading app…</div>
+<div class="flex-1 min-w-0 h-full min-h-0 flex items-center justify-center text-sm text-gray-500">
+	Loading app…
+</div>
