@@ -1,0 +1,48 @@
+# Temporary fork-only validation for feat/plugin-pages. Do not upstream this workflow.
+name: Temporary Plugin Pages Validation
+
+on:
+  push:
+    branches: [feat/plugin-pages]
+  workflow_dispatch:
+
+concurrency:
+  group: plugin-pages-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci --force
+      - name: Svelte and TypeScript check
+        run: npm run check
+      - name: Frontend tests
+        run: npm run test:frontend
+      - name: Production build
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+
+  backend:
+    name: Backend Plugin Pages test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install uv
+        run: pip install uv
+      - name: Sync locked environment
+        run: uv sync --extra all
+      - name: Plugin Pages test
+        run: uv run pytest test/test_plugin_pages.py -q
