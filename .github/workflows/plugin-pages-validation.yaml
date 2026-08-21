@@ -1,0 +1,71 @@
+# Temporary fork-only validation for feat/plugin-pages. Do not upstream this workflow.
+name: Temporary Plugin Pages Validation
+
+on:
+  push:
+    branches: [feat/plugin-pages]
+  workflow_dispatch:
+
+concurrency:
+  group: plugin-pages-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format-and-build:
+    name: Format & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --force
+      - name: Verify code formatting
+        run: npm run format
+      - name: Verify i18n strings
+        run: npm run i18n:parse
+      - name: Ensure working tree is clean
+        run: git diff --exit-code
+      - name: Production build
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+      - name: Upload validation build
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugin-pages-frontend-build
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install dependencies (frozen lockfile)
+        run: npm ci --force
+      - name: Execute test suite
+        run: npm run test:frontend
+
+  backend:
+    name: Backend Plugin Pages test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install uv
+        run: pip install uv
+      - name: Sync locked environment
+        run: uv sync --extra all
+      - name: Plugin Pages test
+        run: uv run pytest test/test_plugin_pages.py -q
