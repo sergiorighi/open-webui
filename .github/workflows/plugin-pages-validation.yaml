@@ -30,6 +30,13 @@ jobs:
         run: npm run build
         env:
           NODE_OPTIONS: --max-old-space-size=8192
+      - name: Upload validation build
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugin-pages-frontend-build
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
 
   backend:
     name: Backend Plugin Pages test
