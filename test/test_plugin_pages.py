@@ -1,6 +1,9 @@
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
+
+os.environ.setdefault('WEBUI_SECRET_KEY', 'plugin-pages-test-secret')
 
 from open_webui.routers.functions import _plugin_app_response, _plugin_relative_path
 

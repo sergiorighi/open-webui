@@ -11,7 +11,7 @@
 		unmount?: () => void | Promise<void>;
 	};
 
-	export type PluginContext = {
+	type PluginContext = {
 		plugin: Pick<PluginApp, 'id' | 'title' | 'revision'>;
 		assetUrl: (path: string) => string;
 	};

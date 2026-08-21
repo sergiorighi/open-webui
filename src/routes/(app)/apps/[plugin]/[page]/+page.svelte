@@ -3,8 +3,8 @@
 	import { page } from '$app/stores';
 	import PluginPageHost from '$lib/components/plugins/PluginPageHost.svelte';
 
-	$: pluginId = $page.params.plugin;
-	$: pageId = $page.params.page;
+	$: pluginId = $page.params.plugin ?? '';
+	$: pageId = $page.params.page ?? '';
 	$: token = browser ? (localStorage.token ?? '') : '';
 </script>
 
